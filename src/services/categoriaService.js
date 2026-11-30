@@ -15,9 +15,15 @@ async function buscarCategoriaPorId(id) {
 }
 
 function validarCategoria(dados) {
-  if (!dados || !dados.nome) return "O nome e obrigatorio";
-  if (typeof dados.nome !== "string" || !dados.nome.trim()) {
-    return "O nome e obrigatorio";
+  if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
+    return "Envie os dados da categoria em JSON";
+  }
+  if (
+    typeof dados.nome !== "string" ||
+    !dados.nome.trim() ||
+    dados.nome.length > 50
+  ) {
+    return "O nome deve ter entre 1 e 50 caracteres";
   }
   return null;
 }
