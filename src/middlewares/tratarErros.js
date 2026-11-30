@@ -8,6 +8,11 @@ function tratarErros(err, req, res, next) {
     return;
   }
 
+  if (err.code === "ER_DATA_TOO_LONG") {
+    res.status(400).json({ erro: "Um dos campos excede o limite permitido" });
+    return;
+  }
+
   if (err.code === "ER_NO_REFERENCED_ROW_2") {
     res.status(400).json({ erro: "A categoria informada nao existe" });
     return;
