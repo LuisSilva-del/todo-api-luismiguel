@@ -79,17 +79,26 @@ function validarTarefa(dados, completo) {
     return "Envie os dados da tarefa em JSON";
   }
 
-  if (completo && !dados.titulo) return "O titulo e obrigatorio";
-  if (completo && !dados.prioridade) return "A prioridade e obrigatoria";
-  if (completo && !dados.status) return "O status e obrigatorio";
+  if (
+    completo &&
+    (typeof dados.titulo !== "string" || !dados.titulo.trim())
+  ) {
+    return "O titulo e obrigatorio";
+  }
 
   if (
     dados.titulo !== undefined &&
-    (typeof dados.titulo !== "string" ||
-      !dados.titulo.trim() ||
-      dados.titulo.length > 100)
+    (typeof dados.titulo !== "string" || !dados.titulo.trim())
   ) {
-    return "O titulo deve ter entre 1 e 100 caracteres";
+    return "O titulo deve ser um texto";
+  }
+
+  if (completo && !dados.prioridade) {
+    return "A prioridade e obrigatoria";
+  }
+
+  if (completo && !dados.status) {
+    return "O status e obrigatorio";
   }
 
   if (
@@ -106,9 +115,9 @@ function validarTarefa(dados, completo) {
   if (
     dados.categoria_id !== undefined &&
     dados.categoria_id !== null &&
-    (!Number.isSafeInteger(dados.categoria_id) || dados.categoria_id <= 0)
+    (!Number.isInteger(dados.categoria_id) || dados.categoria_id < 1)
   ) {
-    return "A categoria_id deve ser um numero inteiro positivo ou null";
+    return "A categoria informada e invalida";
   }
 
   return null;
