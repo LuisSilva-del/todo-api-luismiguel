@@ -14,8 +14,8 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
 ## Endpoints
 
-| Método | Rota | O que faz | Status de sucesso |
-|---|---|---|:---:|
+| **Método** | **Rota** | **O que faz** | **Status de sucesso** |
+| ---------- | -------- | ------------- | --------------------- |
 | GET | `/tarefas` | Lista todas as tarefas | 200 |
 | GET | `/tarefas/:id` | Busca uma tarefa pelo ID | 200 |
 | POST | `/tarefas` | Cadastra uma tarefa | 201 |
@@ -25,68 +25,50 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 | GET | `/categorias` | Lista todas as categorias | 200 |
 | GET | `/categorias/:id` | Busca uma categoria pelo ID | 200 |
 | POST | `/categorias` | Cadastra uma categoria | 201 |
-| DELETE | `/categorias/:id` | Apaga uma categoria sem tarefas vinculadas | 204 |
-| PUT | `/categorias/:id` | Altera o nome da categoria (bônus B2) | 200 |
-| PATCH | `/categorias/:id` | Altera o nome da categoria (bônus B2) | 200 |
-
-### Campos da tarefa
-
-- `id`: número gerado pelo banco.
-- `titulo`: texto obrigatório.
-- `prioridade`: `baixa`, `media` ou `alta`.
-- `status`: `a_fazer`, `fazendo` ou `feita`.
-- `categoria_id`: ID de uma categoria existente; opcional.
-
-As respostas das tarefas incluem o campo `categoria`, com o nome da categoria relacionada. Quando a tarefa não possui categoria, o valor é `null`.
-
-### Campos da categoria
-
-- `id`: número gerado pelo banco.
-- `nome`: texto obrigatório.
-
-### Bônus
-
-- **B1 — Filtros:** `GET /tarefas?status=fazendo` e `GET /tarefas?prioridade=alta`.
-- **B2 — Alterar categoria:** `PUT /categorias/:id` e `PATCH /categorias/:id`.
-- **B3 — JSON mal escrito:** corpos JSON inválidos respondem com status 400.
+| DELETE | `/categorias/:id` | Apaga uma categoria | 204 |
+| PUT | `/categorias/:id` | Altera o nome de uma categoria (bônus B2) | 200 |
+| PATCH | `/categorias/:id` | Altera o nome de uma categoria (bônus B2) | 200 |
+| GET | `/tarefas?status=fazendo` | Filtra tarefas pelo status (bônus B1) | 200 |
+| GET | `/tarefas?prioridade=alta` | Filtra tarefas pela prioridade (bônus B1) | 200 |
 
 ## Diagrama de classes
 
-![Diagrama de classes](docs/diagrama-classes.png)
+[Diagrama de classes](docs/diagrama-classes.png) ([image](docs/diagrama-classes.png))
 
 ---
 
 # Acompanhamento do projeto
 
-**Quadro usado:** GitHub Projects.
+**Quadro usado:** GitHub Projects
 
 ## Sprint 1 — Tarefas
 
-### Quadro no início
+**Quadro no início:**
 
-![Quadro do Sprint 1 no início](docs/sprint1-inicio.png)
+[Quadro no início do Sprint 1](docs/sprint1-inicio.png) ([image](docs/sprint1-inicio.png))
 
-### Quadro no fim
+**Quadro no fim:**
 
-![Quadro do Sprint 1 no fim](docs/sprint1-fim.png)
+[Quadro no fim do Sprint 1](docs/sprint1-fim.png) ([image](docs/sprint1-fim.png))
 
-### Placar do Sprint 1
+**Placar do `npm run conferir`:** Sprint 1: **14 de 14** · Bônus: **2 de 5**
 
-- **Sprint 1 — Tarefas: 14 de 14**
-- **Bônus após o Sprint 1: 2 de 5** (filtros B1).
-
-![Placar registrado ao final do Sprint 1](docs/placar-api.png)
+[Placar registrado ao final do Sprint 1](docs/placar-api.png) ([image](docs/placar-api.png))
 
 ## Sprint 2 — Categorias e relacionamento
 
-O Sprint 2 implementa as histórias H07 a H10: cadastro e consulta de categorias, relacionamento entre tarefas e categorias por JOIN, proteção da chave estrangeira e documentação das rotas.
+**Quadro no início:**
 
-O quadro do início e o quadro do fim desta sprint devem ser registrados em `docs/sprint2-inicio.png` e `docs/sprint2-fim.png`.
+*(Adicionar a foto do quadro no início do Sprint 2 em `docs/sprint2-inicio.png`.)*
 
-**Placar do Sprint 2 e bônus:** atualizar depois de executar `npm run conferir` com o banco recriado pelo script atualizado.
+**Quadro no fim:**
+
+*(Adicionar a foto do quadro no fim do Sprint 2 em `docs/sprint2-fim.png`.)*
+
+**Placar do `npm run conferir`:** Sprint 1: **14 de 14** · Sprint 2: *(preencher após executar os testes)* de 8 · Bônus: *(preencher após executar os testes)* de 5
 
 ## Reflexão final
 
-- **O que aprendi:** Aprendi a organizar uma API no padrão MVC, separar rotas, controllers e services, trabalhar com CRUD, consultas SQL, chave estrangeira e JOIN. Também pratiquei validações e o tratamento de erros HTTP.
-- **O que foi mais difícil:** A parte mais difícil foi relacionar as tarefas às categorias sem quebrar as consultas que já funcionavam no Sprint 1, principalmente usando JOIN e tratando tentativas de cadastrar ou apagar categorias inválidas.
-- **O que eu faria diferente:** Eu testaria cada história assim que terminasse sua implementação, manteria o quadro atualizado e verificaria o banco depois de cada mudança no SQL.
+- **O que aprendi:** Aprendi a desenvolver uma API usando Node.js, Express e MySQL, organizar o projeto no padrão MVC e trabalhar com os métodos HTTP. Também aprendi a criar relacionamentos entre tabelas usando chave estrangeira e JOIN.
+- **O que foi mais difícil:** A parte mais difícil foi relacionar as tarefas às categorias e garantir que as consultas retornassem o nome correto da categoria, além de tratar os erros quando uma categoria não existe ou possui tarefas vinculadas.
+- **O que eu faria diferente:** Eu organizaria melhor os testes desde o início, conferindo cada história assim que terminasse e mantendo o quadro do projeto atualizado durante o desenvolvimento.
