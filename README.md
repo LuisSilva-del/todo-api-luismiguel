@@ -57,18 +57,20 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
 **Quadro no início:**
 
-_(Adicionar a foto do quadro no início do Sprint 2 em `docs/sprint2-inicio.png`.)_
+![Quadro no início do Sprint 2](docs/sprint2-inicio.png)
 
 **Quadro no fim:**
 
-_(Adicionar a foto do quadro no fim do Sprint 2 em `docs/sprint2-fim.png`.)_
+![Quadro no início do Sprint 2](docs/sprint2-fim.png)
 
 **Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: 5 de 5
 
+![Placar registrado ao final do Sprint 2](docs/placar-api2.png)
+
 ## Reflexão final
 
-**O que aprendi:** Aprendi a desenvolver uma API usando Node.js, Express e MySQL, organizar o projeto no padrão MVC e trabalhar com os métodos HTTP. Também aprendi a criar relacionamentos entre tabelas usando chave estrangeira e JOIN.
+**O que aprendi:** Aprendi a desenvolver uma API usando Node.js, Express e MySQL, organizar o projeto no padrão MVC e trabalhar com os métodos HTTP. E relembrei como criava uma API do zero
 
-**O que foi mais difícil:** A parte mais difícil foi relacionar as tarefas às categorias e garantir que as consultas retornassem o nome correto da categoria, além de tratar os erros quando uma categoria não existe ou possui tarefas vinculadas.
+**O que foi mais difícil:** A parte mais difícil foi relacionar as tarefas às categorias e garantir que as consultas mandassem o nome correto da categoria, e tratar os erros quando uma categoria não existe ou possui tarefas vinculadas.
 
-**O que eu faria diferente:** Eu organizaria melhor os testes desde o início, conferindo cada história assim que terminasse e mantendo o quadro do projeto atualizado durante o desenvolvimento.
+**O que eu faria diferente:** Eu organizaria melhor os testes desde o início, conferindo cada história assim que terminasse e mantendo o quadro do projeto atualizado durante o desenvolvimento. Mas de resto, com apoio do professor e docs, consegui concluir tudo, e fazer os teste no INSOMNIA.
