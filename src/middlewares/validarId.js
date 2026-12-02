@@ -1,10 +1,13 @@
-// Barra o pedido se o :id da URL nao for um numero (ex.: /tarefas/abc).
+// Barra o pedido se o :id da URL nao for um numero inteiro positivo.
 
 function validarId(req, res, next) {
-  if (isNaN(Number(req.params.id))) {
-    res.status(400).json({ erro: "O id deve ser um numero" });
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id < 1) {
+    res.status(400).json({ erro: "O id deve ser um numero inteiro positivo" });
     return;
   }
+
   next();
 }
 
