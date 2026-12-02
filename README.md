@@ -14,68 +14,61 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
 ## Endpoints
 
-### Sprint 1 — Tarefas
-
-| Método | Rota | O que faz | Status de sucesso |
-|---|---|---|:---:|
+| **Método** | **Rota** | **O que faz** | **Status de sucesso** |
+| ---------- | -------- | ------------- | --------------------- |
 | GET | `/tarefas` | Lista todas as tarefas | 200 |
 | GET | `/tarefas/:id` | Busca uma tarefa pelo ID | 200 |
 | POST | `/tarefas` | Cadastra uma tarefa | 201 |
 | PUT | `/tarefas/:id` | Substitui os dados de uma tarefa | 200 |
 | PATCH | `/tarefas/:id` | Altera somente os campos enviados | 200 |
 | DELETE | `/tarefas/:id` | Apaga uma tarefa | 204 |
-
-Os erros das rotas de tarefa seguem o contrato do projeto: ID não numérico responde 400, tarefa inexistente responde 404 e dados inválidos respondem 400.
-
-**Campos da tarefa:**
-
-- `id`: número gerado pelo banco.
-- `titulo`: texto obrigatório.
-- `prioridade`: `baixa`, `media` ou `alta`.
-- `status`: `a_fazer`, `fazendo` ou `feita`.
-
-### Bônus B1 — Filtros
-
-| Método | Rota | O que faz | Status de sucesso |
-|---|---|---|:---:|
-| GET | `/tarefas?status=fazendo` | Lista somente as tarefas com status fazendo | 200 |
-| GET | `/tarefas?prioridade=alta` | Lista somente as tarefas com prioridade alta | 200 |
-
-**Sprint 2 — Categorias e relacionamento:** ainda não iniciado. Esta etapa será documentada quando o professor passar as orientações do Dia 2.
+| GET | `/categorias` | Lista todas as categorias | 200 |
+| GET | `/categorias/:id` | Busca uma categoria pelo ID | 200 |
+| POST | `/categorias` | Cadastra uma categoria | 201 |
+| DELETE | `/categorias/:id` | Apaga uma categoria | 204 |
+| PUT | `/categorias/:id` | Altera o nome de uma categoria (bônus B2) | 200 |
+| PATCH | `/categorias/:id` | Altera o nome de uma categoria (bônus B2) | 200 |
+| GET | `/tarefas?status=fazendo` | Filtra tarefas pelo status (bônus B1) | 200 |
+| GET | `/tarefas?prioridade=alta` | Filtra tarefas pela prioridade (bônus B1) | 200 |
 
 ## Diagrama de classes
 
-![Diagrama de classes](docs/diagrama-classes.png)
+[Diagrama de classes](docs/diagrama-classes.png) ([image](docs/diagrama-classes.png))
 
 ---
 
 # Acompanhamento do projeto
 
-**Quadro usado:** GitHub Projects.
+**Quadro usado:** GitHub Projects
 
 ## Sprint 1 — Tarefas
 
 **Quadro no início:**
 
-![Quadro no início do Sprint 1](docs/sprint1-inicio.png)
+[Quadro no início do Sprint 1](docs/sprint1-inicio.png) ([image](docs/sprint1-inicio.png))
 
 **Quadro no fim:**
 
-O print final do quadro será salvo em `docs/sprint1-fim.png` depois de atualizar os cartões H01 a H06 conforme o andamento da sprint.
+[Quadro no fim do Sprint 1](docs/sprint1-fim.png) ([image](docs/sprint1-fim.png))
 
-**Placar do `npm run conferir`:** Sprint 1: **14 de 14** · Bônus: **2 de 5**.
+**Placar do `npm run conferir`:** Sprint 1: **14 de 14** · Bônus: **2 de 5**
 
-Os 2 testes aprovados no bônus correspondem aos filtros B1 por status e prioridade.
+[Placar registrado ao final do Sprint 1](docs/placar-api.png) ([image](docs/placar-api.png))
 
 ## Sprint 2 — Categorias e relacionamento
 
-Sprint 2 ainda não iniciado. Aguardando as instruções do professor para começar esta etapa.
+**Quadro no início:**
 
-Os prints do quadro e o placar desta sprint serão adicionados depois que as atividades forem passadas e realizadas.
+*(Adicionar a foto do quadro no início do Sprint 2 em `docs/sprint2-inicio.png`.)*
+
+**Quadro no fim:**
+
+*(Adicionar a foto do quadro no fim do Sprint 2 em `docs/sprint2-fim.png`.)*
+
+**Placar do `npm run conferir`:** Sprint 1: **14 de 14** · Sprint 2: *(preencher após executar os testes)* de 8 · Bônus: *(preencher após executar os testes)* de 5
 
 ## Reflexão final
 
-- **O que aprendi:** Aprendi a organizar uma API no padrão MVC, separando rotas, controllers e services. Também pratiquei os métodos HTTP GET, POST, PUT, PATCH e DELETE, consultas ao MySQL e validação dos dados recebidos.
-- **O que foi mais difícil:** A parte mais difícil foi implementar as alterações com PUT e PATCH sem perder os dados que não deveriam ser modificados, além de verificar se cada rota retornava o status HTTP correto.
-- **O que eu faria diferente:** Eu testaria cada história no Insomnia assim que terminasse sua implementação e atualizaria o quadro e os commits durante o desenvolvimento, para identificar erros mais cedo.
-
+- **O que aprendi:** Aprendi a desenvolver uma API usando Node.js, Express e MySQL, organizar o projeto no padrão MVC e trabalhar com os métodos HTTP. Também aprendi a criar relacionamentos entre tabelas usando chave estrangeira e JOIN.
+- **O que foi mais difícil:** A parte mais difícil foi relacionar as tarefas às categorias e garantir que as consultas retornassem o nome correto da categoria, além de tratar os erros quando uma categoria não existe ou possui tarefas vinculadas.
+- **O que eu faria diferente:** Eu organizaria melhor os testes desde o início, conferindo cada história assim que terminasse e mantendo o quadro do projeto atualizado durante o desenvolvimento.
