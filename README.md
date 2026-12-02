@@ -14,8 +14,8 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
 ## Endpoints
 
-| **Método** | **Rota** | **O que faz** | **Status de sucesso** |
-| ---------- | -------- | ------------- | --------------------- |
+| Método | Rota | O que faz | Status de sucesso |
+| :--- | :--- | :--- | :---: |
 | GET | `/tarefas` | Lista todas as tarefas | 200 |
 | GET | `/tarefas/:id` | Busca uma tarefa pelo ID | 200 |
 | POST | `/tarefas` | Cadastra uma tarefa | 201 |
@@ -33,42 +33,42 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
 ## Diagrama de classes
 
-[Diagrama de classes](docs/diagrama-classes.png) ([image](docs/diagrama-classes.png))
+![Diagrama de classes](docs/diagrama-classes.png)
 
----
-
-# Acompanhamento do projeto
+## Acompanhamento do projeto
 
 **Quadro usado:** GitHub Projects
 
-## Sprint 1 — Tarefas
+### Sprint 1 — Tarefas
 
 **Quadro no início:**
 
-[Quadro no início do Sprint 1](docs/sprint1-inicio.png) ([image](docs/sprint1-inicio.png))
+![Quadro no início do Sprint 1](docs/sprint1-inicio.png)
 
 **Quadro no fim:**
 
-[Quadro no fim do Sprint 1](docs/sprint1-fim.png) ([image](docs/sprint1-fim.png))
+![Quadro no fim do Sprint 1](docs/sprint1-fim.png)
 
-**Placar do `npm run conferir`:** Sprint 1: **14 de 14** · Bônus: **2 de 5**
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Bônus: 2 de 5
 
-[Placar registrado ao final do Sprint 1](docs/placar-api.png) ([image](docs/placar-api.png))
+![Placar registrado ao final do Sprint 1](docs/placar-api.png)
 
-## Sprint 2 — Categorias e relacionamento
+### Sprint 2 — Categorias e relacionamento
 
 **Quadro no início:**
 
-*(Adicionar a foto do quadro no início do Sprint 2 em `docs/sprint2-inicio.png`.)*
+_(Adicionar a foto do quadro no início do Sprint 2 em `docs/sprint2-inicio.png`.)_
 
 **Quadro no fim:**
 
-*(Adicionar a foto do quadro no fim do Sprint 2 em `docs/sprint2-fim.png`.)*
+_(Adicionar a foto do quadro no fim do Sprint 2 em `docs/sprint2-fim.png`.)_
 
-**Placar do `npm run conferir`:** Sprint 1: **14 de 14** · Sprint 2: *(preencher após executar os testes)* de 8 · Bônus: *(preencher após executar os testes)* de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: 5 de 5
 
 ## Reflexão final
 
-- **O que aprendi:** Aprendi a desenvolver uma API usando Node.js, Express e MySQL, organizar o projeto no padrão MVC e trabalhar com os métodos HTTP. Também aprendi a criar relacionamentos entre tabelas usando chave estrangeira e JOIN.
-- **O que foi mais difícil:** A parte mais difícil foi relacionar as tarefas às categorias e garantir que as consultas retornassem o nome correto da categoria, além de tratar os erros quando uma categoria não existe ou possui tarefas vinculadas.
-- **O que eu faria diferente:** Eu organizaria melhor os testes desde o início, conferindo cada história assim que terminasse e mantendo o quadro do projeto atualizado durante o desenvolvimento.
+**O que aprendi:** Aprendi a desenvolver uma API usando Node.js, Express e MySQL, organizar o projeto no padrão MVC e trabalhar com os métodos HTTP. Também aprendi a criar relacionamentos entre tabelas usando chave estrangeira e JOIN.
+
+**O que foi mais difícil:** A parte mais difícil foi relacionar as tarefas às categorias e garantir que as consultas retornassem o nome correto da categoria, além de tratar os erros quando uma categoria não existe ou possui tarefas vinculadas.
+
+**O que eu faria diferente:** Eu organizaria melhor os testes desde o início, conferindo cada história assim que terminasse e mantendo o quadro do projeto atualizado durante o desenvolvimento.
